@@ -9,7 +9,7 @@ form{padding:30px}h1{margin:0;font-size:28px}p{color:#67597a}input,button{width:
 </style>
 <main><header>добро.рф</header><form method="post"><h1>Стратегия 2035</h1><p>Здесь можно изучить связи показателей стратегии с работой подразделений и подготовить планы на 2027 год. Для входа используйте пароль, полученный от организатора.</p>
 <label>Пароль доступа<input autofocus required type="password" autocomplete="current-password"></label>
-<div role="alert"></div><button>Войти</button></form></main>
+<div role="alert"></div><button>Войти</button><a style="display:block;margin-top:18px;text-align:center;color:#560680;font-weight:650" href="roles.html">Попробовать роли без входа →</a><small style="display:block;text-align:center;color:#625374">Учебные формы и согласование</small></form></main>
 <script>
 document.querySelector('form').onsubmit=async e=>{
  e.preventDefault()
@@ -23,6 +23,9 @@ document.querySelector('form').onsubmit=async e=>{
   const html=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},dec,bytes.slice(28))
   input.value=''
   document.open();document.write(new TextDecoder().decode(html));document.close()
+  const demo=document.createElement('a')
+  demo.href='roles.html';demo.textContent='Демо ролей';demo.style.cssText='color:white;text-decoration:underline;white-space:nowrap'
+  document.querySelector('header>div')?.append(demo)
  }catch{button.disabled=false;error.textContent='Не удалось открыть дашборд. Проверьте пароль.';input.select()}
 }
 </script></html>
